@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CTSE Lab 07 - Azure Microservices Dashboard">
+  <title>CTSE Lab 07 - Microservices Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">☁️</span>
+          <h1>Microservices Dashboard</h1>
+        </div>
+        <div class="header-badge">CTSE Lab 07</div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Status Banner -->
+      <section class="status-banner" id="statusBanner">
+        <div class="status-dot"></div>
+        <span id="statusText">Connecting to gateway...</span>
+      </section>
+
+      <!-- Gateway Info Card -->
+      <section class="card gateway-card">
+        <div class="card-header">
+          <h2>🚀 Gateway Service</h2>
+          <span class="badge" id="gatewayBadge">checking...</span>
+        </div>
+        <div class="card-body">
+          <div class="info-grid">
+            <div class="info-item">
+              <label>Status</label>
+              <span id="gatewayStatus">—</span>
+            </div>
+            <div class="info-item">
+              <label>Uptime</label>
+              <span id="gatewayUptime">—</span>
+            </div>
+            <div class="info-item">
+              <label>Timestamp</label>
+              <span id="gatewayTimestamp">—</span>
+            </div>
+            <div class="info-item">
+              <label>Version</label>
+              <span id="gatewayVersion">—</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-primary" onclick="checkGatewayHealth()">
+            🔄 Refresh Status
+          </button>
+          <input type="text" id="gatewayUrl" class="url-input" placeholder="Enter gateway URL..." />
+        </div>
+      </section>
+
+      <!-- Services Card -->
+      <section class="card services-card">
+        <div class="card-header">
+          <h2>📡 Registered Services</h2>
+        </div>
+        <div class="card-body">
+          <div id="servicesList" class="services-list">
+            <div class="empty-state">Click "Refresh Status" to discover services</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architecture Card -->
+      <section class="card arch-card">
+        <div class="card-header">
+          <h2>🏗️ Lab Architecture</h2>
+        </div>
+        <div class="card-body">
+          <div class="arch-diagram">
+            <div class="arch-node user-node">
+              <span class="arch-icon">👤</span>
+              <span>User</span>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-node frontend-node">
+              <span class="arch-icon">🌐</span>
+              <span>Static Web App</span>
+              <small>Azure CDN</small>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-node gateway-node">
+              <span class="arch-icon">🚀</span>
+              <span>Gateway</span>
+              <small>Container App</small>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-node acr-node">
+              <span class="arch-icon">📦</span>
+              <span>ACR</span>
+              <small>Docker Registry</small>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>SLIIT • Faculty of Computing • SE4010 - Current Trends in Software Engineering • 2026</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
